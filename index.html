@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Rasheed Coaching Centre</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #0284c7;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --gray: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .logo-container p {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        .menu-btn {
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu-btn:hover {
+            color: var(--secondary);
+        }
+
+        /* Side Navigation Drawer (Admission Form) */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 360px;
+            height: 100%;
+            background: var(--white);
+            box-shadow: -5px 0 15px rgba(0,0,0,0.15);
+            z-index: 1001;
+            transition: 0.4s ease;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .close-btn {
+            font-size: 1.6rem;
+            color: var(--gray);
+            cursor: pointer;
+            text-align: right;
+            margin-bottom: 1rem;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus {
+            border-color: var(--secondary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a, #0284c7);
+            color: var(--white);
+            text-align: center;
+            padding: 3.5rem 1rem;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            font-size: 1.8rem;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Cards Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--secondary);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card ul li {
+            margin-bottom: 0.6rem;
+            color: #475569;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card ul li i {
+            color: var(--secondary);
+            font-size: 0.8rem;
+        }
+
+        /* Support Section */
+        .support-box {
+            background: #eff6ff;
+            border-left: 5px solid var(--secondary);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0 4rem;
+        }
+
+        /* Gallery & Video Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img, 
+        .gallery-item video {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item .caption {
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem 1.5rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: auto;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        .footer-col a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #334155;
+            padding-top: 1rem;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <h1>Al Rasheed Coaching Centre</h1>
+            <p>“Provide a quality of education.”</p>
+        </div>
+        <div class="menu-btn" id="openSidebar" title="Open Admission Form">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Side Navigation Drawer (Admission Form) -->
+    <div class="overlay" id="overlay"></div>
+    <div class="sidebar" id="sidebar">
+        <div class="close-btn" id="closeSidebar"><i class="fa-solid fa-xmark"></i></div>
+        
+        <h2 style="color: var(--primary); margin-bottom: 0.3rem;">Admission Form</h2>
+        <p style="color: var(--gray); font-size: 0.85rem; margin-bottom: 1.5rem;">Submit details to register with us.</p>
+        
+        <form action="https://formspree.io/f/alrasheedcoaching25@gmail.com" method="POST">
+            <div class="form-group">
+                <label for="studentName">Student Name</label>
+                <input type="text" name="Student Name" id="studentName" placeholder="Enter student full name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="fatherName">Father's Name</label>
+                <input type="text" name="Father Name" id="fatherName" placeholder="Enter father's name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="motherName">Mother's Name</label>
+                <input type="text" name="Mother Name" id="motherName" placeholder="Enter mother's name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="mobileNumber">Mobile / WhatsApp Number</label>
+                <input type="tel" name="Mobile" id="mobileNumber" placeholder="Enter phone number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="classSelect">Class / Course</label>
+                <select name="Class" id="classSelect" onchange="handleClassChange()" required>
+                    <option value="">-- Select Class --</option>
+                    <option value="Classes 1 to 8">Classes 1 to 8</option>
+                    <option value="Class 9">Class 9</option>
+                    <option value="Class 10">Class 10</option>
+                    <option value="Class 11">Class 11</option>
+                    <option value="Class 12">Class 12</option>
+                    <option value="JMI Entrance">JMI Entrance Exam</option>
+                    <option value="CUET">CUET Exam Preparation</option>
+                    <option value="Spoken English">Spoken English / Languages</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="streamGroup" style="display: none;">
+                <label for="streamSelect">Subject / Stream</label>
+                <select name="Stream" id="streamSelect">
+                    <option value="All Subjects">All Subjects</option>
+                    <option value="Arts / Humanities">Arts / Humanities</option>
+                    <option value="Science">Science</option>
+                    <option value="Commerce">Commerce</option>
+                </select>
+            </div>
+
+            <button type="submit" class="submit-btn"><i class="fa-solid fa-paper-plane"></i> Submit Application</button>
+        </form>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <h2>Welcome to Al Rasheed Coaching Centre</h2>
+        <p>Quality Education for Classes 1–12, JMI Entrance & CUET Coaching</p>
+    </section>
+
+    <!-- Content Area -->
+    <div class="container">
+
+        <!-- COACHING DETAILS -->
+        <h2 class="section-title">Academic Programs</h2>
+        <div class="grid">
+            <div class="card">
+                <h3><i class="fa-solid fa-school"></i> School Coaching</h3>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> <strong>Classes 1–8:</strong> All subjects, personal attention & regular tests</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Classes 9–10:</strong> Academic preparation & Pre-boards</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Classes 11–12:</strong> Science, Commerce & Arts streams</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><i class="fa-solid fa-graduation-cap"></i> Entrance Exams</h3>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> <strong>JMI Entrance:</strong> Classes 6, 9 & 11</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>CUET Prep:</strong> Mathematics, Science, Humanities & English</li>
+                    <li><i class="fa-solid fa-check"></i> Mock test series & targeted material</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><i class="fa-solid fa-language"></i> Language Courses</h3>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> <strong>Urdu & English:</strong> Special language learning</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Spoken English:</strong> 6-month batch with study material</li>
+                    <li><i class="fa-solid fa-check"></i> Free demo class available</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <h2 class="section-title">Key Highlights</h2>
+        <div class="grid">
+            <div class="card">
+                <h3><i class="fa-solid fa-chalkboard-user"></i> Qualified Teachers</h3>
+                <p style="color: #64748b; font-size: 0.95rem;">Experienced faculty focusing on strong concepts and personal guidance for every child.</p>
+            </div>
+            <div class="card">
+                <h3><i class="fa-solid fa-clipboard-check"></i> Regular Testing</h3>
+                <p style="color: #64748b; font-size: 0.95rem;">Pre-board exams, weekly tests, and continuous performance updates directly to parents.</p>
+            </div>
+            <div class="card">
+                <h3><i class="fa-solid fa-users"></i> Small Batch Size</h3>
+                <p style="color: #64748b; font-size: 0.95rem;">Ensuring individual attention to boost confidence and clarify doubts easily.</p>
+            </div>
+        </div>
+
+        <!-- Financial Support Section -->
+        <div class="support-box">
+            <h3 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fa-solid fa-hand-holding-heart"></i> Financial Support</h3>
+            <p style="color: #334155; font-size: 0.95rem;">At Al Rasheed Coaching Centre, we believe financial difficulties should never be a barrier to quality education. We provide flexible fee support and financial assistance to deserving and motivated students.</p>
+        </div>
+
+
+        <!-- VIDEOS & PHOTOS GALLERY SECTION -->
+        <h2 class="section-title">Coaching Gallery & Student Activities</h2>
+        <div class="gallery-grid">
+
+            <!-- Video 1 -->
+            <div class="gallery-item">
+                <video controls>
+                    <source src="video1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="caption">Independence Day Celebration & Speech</div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="gallery-item">
+                <video controls>
+                    <source src="video2.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="caption">Student Presentation Session</div>
+            </div>
+
+            <!-- Photos (Clean Names: photo1.jpeg ... photo8.jpeg) -->
+            <div class="gallery-item">
+                <img src="photo1.jpeg" alt="Solar System Model Project">
+                <div class="caption">Solar System Model Presentation</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="photo2.jpeg" alt="Water Cycle Project">
+                <div class="caption">Water Cycle Science Project</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="photo3.jpeg" alt="Independence Day Event">
+                <div class="caption">Independence Day Event at Coaching</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="photo4.jpeg" alt="Patriotic Salute Performance">
+                <div class="caption">Students Patriotic Salute Performance</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="photo5.jpeg" alt="Guest Honor">
+                <div class="caption">Guest Felicitation Ceremony</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="photo6.jpeg" alt="Certificate Distribution">
+                <div class="caption">Certificate Distribution to Students</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="photo7.jpeg" alt="Student Achievement Award">
+                <div class="caption">Student Award Presentation</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="photo8.jpeg" alt="Certificate Honor">
+                <div class="caption">Certificate Presentation Ceremony</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Al Rasheed Coaching Centre</h4>
+                <p>Committed to providing quality education, strong fundamentals, and personalized guidance to every student.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Details</h4>
+                <p><i class="fa-solid fa-location-dot"></i> S/3-11, First Floor, Near Children International School, Joga Bai Extension, Jamia Nagar, New Delhi</p>
+                <p><i class="fa-solid fa-phone"></i> 9211051747, 9891297085</p>
+                <p><i class="fa-solid fa-envelope"></i> alrasheedcoaching25@gmail.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <a href="https://instagram.com/alrasheedcoachingcentre" target="_blank"><i class="fa-brands fa-instagram"></i> @alrasheedcoachingcentre</a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; Al Rasheed Coaching Centre. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const openSidebar = document.getElementById('openSidebar');
+        const closeSidebar = document.getElementById('closeSidebar');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        openSidebar.addEventListener('click', () => {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        });
+
+        const closeDrawer = () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        };
+
+        closeSidebar.addEventListener('click', closeDrawer);
+        overlay.addEventListener('click', closeDrawer);
+
+        function handleClassChange() {
+            const classVal = document.getElementById('classSelect').value;
+            const streamGroup = document.getElementById('streamGroup');
+            
+            if (classVal === 'Class 11' || classVal === 'Class 12' || classVal === 'Classes 1 to 8' || classVal === 'Class 9' || classVal === 'Class 10') {
+                streamGroup.style.display = 'block';
+            } else {
+                streamGroup.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
